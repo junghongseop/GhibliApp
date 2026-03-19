@@ -8,8 +8,39 @@
 import SwiftUI
 
 struct FilmListView: View {
+    
+    // films: [Film]
+    @State private var filmsViewModel = FilmsViewModel()
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationStack {
+            switch filmsViewModel.state {
+            case .idle:
+                Text("No Films yet")
+            case .loading:
+                ProgressView {
+                    Text("Loading ...")
+                }
+            case .loaded(let films):
+                List(films) {
+                    Text($0.title)
+                }
+            case .error(let error):
+                Text(error).foregroundStyle(.pink)
+            }
+            
+            // List(films)
+            // List(filmsViewModel.films) {
+            //      Text($0.title)
+            // }
+            // .task {
+            //      await filmsViewModel.fetchFilms()
+            //      await filmsViewModel.fetch()
+            // }
+        }
+        .task {
+            await filmsViewModel.fetch()
+        }
     }
 }
 
