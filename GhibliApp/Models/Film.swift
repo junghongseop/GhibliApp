@@ -9,7 +9,8 @@ import Foundation
 
 // Codable: JSON 데이터를 Swift 객체로 변환하거나 그 반대로 할 수 있게 함
 // Indentifiable: SwiftUI의 List 등에서 각 데이터를 고유하게 식별하기 위함 (id 변수 필수)
-struct Film: Codable, Identifiable {
+// Equatable: 두 개의 데이터가 서로 같은지(==) 또는 다른지(!=) 비교할 수 있게 함
+struct Film: Codable, Identifiable, Equatable {
     let id: String              // 영화 고유 아이디
     let title: String           // 영화 제목
     let description: String     // 영화 줄거리 설명
